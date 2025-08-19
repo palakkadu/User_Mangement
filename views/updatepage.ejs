@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Form</title>
+  <!-- Bootstrap 5 CDN -->
+    <%- include("cdn")%>
+</head>
+<body>
+
+<div class="container mt-5 ">
+
+  <h2 class="mb-4">Updtae Employee </h2>
+  <div class="form bg-dark-subtle p-3">
+  <a href="/viewdata"><button class="btn btn-info my-2">View Data</button></a>
+<form action="/updateform/<%- data._id %>" 
+      class="bg-body-tertiary p-2 rounded-2" 
+      method="POST" 
+      enctype="multipart/form-data">
+
+  <!-- Name & Email -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="userName" class="form-label">Name</label>
+      <input value="<%- data.userName %>" type="text" name="userName" id="userName" class="form-control" placeholder="Enter full name" required>
+    </div>
+    <div class="col-md-6">
+      <label for="userEmail" class="form-label">Email</label>
+      <input value="<%- data.userEmail %>" type="email" name="userEmail" id="userEmail" class="form-control" placeholder="Enter email address" required>
+    </div>
+  </div>
+
+  <!-- Phone & Age -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="userPhone" class="form-label">Phone Number</label>
+      <input value="<%- data.userPhone %>" type="tel" name="userPhone" id="userPhone" class="form-control" placeholder="Enter phone number" required>
+    </div>
+    <div class="col-md-6">
+      <label for="userAge" class="form-label">Age</label>
+      <input value="<%- data.userAge %>" type="number" name="userAge" id="userAge" class="form-control" placeholder="Enter age">
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label for="userPassword" class="form-label">Password</label>
+    <input value="" type="password" name="userPassword" id="userPassword" class="form-control" placeholder="Enter password" >
+  </div>
+
+  <!-- Profile Image -->
+  <div class="mb-3">
+    <img src="/uploads/<%- data.userProfile %>" alt="Profile Image" class="img-fluid rounded mb-2" style="height: 100px; width: 100px;">
+    <label for="userProfile" class="form-label">Upload Profile Image</label>
+    <input type="file" name="userProfile" id="userProfile" class="form-control">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS (optional) -->
+</body>
+</html>
